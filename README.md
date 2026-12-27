@@ -213,3 +213,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ---
 
 Made with ❤️ using Vue 3 + TypeScript + Vite
+
+## Releases
+
+Run the workflow "Build and Push Container" manually on `main`. It computes the next
+SemVer version from the commit prefixes since the last tag (`fix:` patch, `feat:`
+minor, `!` breaking), tags `vX.Y.Z` and ships that image. A push to `main` only
+builds and scans.

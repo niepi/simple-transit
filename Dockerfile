@@ -21,6 +21,9 @@ RUN npm config set fetch-retries 5 && \
 
 ENV NODE_ENV=production
 
+ARG VITE_APP_VERSION=dev
+ENV VITE_APP_VERSION=$VITE_APP_VERSION
+
 # Build application
 COPY . .
 RUN npm run build
@@ -49,6 +52,9 @@ RUN mkdir -p /tmp && \
     chmod -R 755 /tmp /var/cache/nginx /usr/share/nginx/html && \
     chmod +x /usr/local/bin/inject-runtime-env.sh && \
     chmod +x /usr/local/bin/docker-entrypoint.sh
+
+ARG VITE_APP_VERSION=dev
+ENV VITE_APP_VERSION=$VITE_APP_VERSION
 
 EXPOSE 80
 
