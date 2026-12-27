@@ -3,5 +3,6 @@
   "extends": ["config:recommended", ":semanticCommits"],
   "enabledManagers": ["npm", "dockerfile"],
   "automerge": true,
-  "platformAutomerge": false
+  "platformAutomerge": false,
+  "minimumReleaseAge": "3 days"
 }
