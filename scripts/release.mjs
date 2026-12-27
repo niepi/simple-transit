@@ -56,11 +56,18 @@ if (existsSync('public/changelog.json')) {
   const [english, german] = (unreleased?.[1] ?? '').split(/^### de$/m)
   let en = bullets(english)
   if (en.length === 0) {
+    // Without written notes only user-facing commits are listed, without their prefix.
     en = commits
       .map((c) => c.split('\n')[0].replace(/\s*\[skip ci\]/, ''))
-      .filter((subject) => !subject.startsWith('chore(release)'))
+      .filter((subject) => !/^(chore|ci|build|test|docs|refactor)(\([^)]*\))?!?:/.test(subject))
+      .filter((subject) => !/^(fix\(deps\)|Update |Merge )/.test(subject))
+      .map((subject) => subject.replace(/^(feat|fix|perf)(\([^)]*\))?!?:\s*/, ''))
   }
-  const de = german ? bullets(german) : en
+  let de = german ? bullets(german) : en
+  if (en.length === 0) {
+    en = ['Updates under the hood for security and stability.']
+    if (!german) de = ['Technische Aktualisierungen für Sicherheit und Stabilität.']
+  }
 
   const germanBlock = german ? `\n### de\n\n${de.map((l) => `- ${l}`).join('\n')}\n` : ''
   const section = `## ${version} - ${date}\n\n${en.map((l) => `- ${l}`).join('\n')}\n${germanBlock}\n`
