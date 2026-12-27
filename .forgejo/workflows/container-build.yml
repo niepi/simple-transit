@@ -6,6 +6,9 @@ on:
       - main
     tags:
       - 'v*.*.*'
+  pull_request: # build and scan only, so Renovate's automerge covers the image
+    branches:
+      - main
   workflow_dispatch: # Release: builds, tags and ships a new version
     inputs:
       bump:
@@ -18,7 +21,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: simple-transit-container-build
+  group: simple-transit-container-build-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
   cancel-in-progress: false
 
 jobs:
